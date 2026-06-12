@@ -1,3 +1,14 @@
+# Prueba Técnica - Módulo de Notas de Clientes (DDD + CQRS)
+
+Este proyecto implementa el módulo de gestión de notas asociadas a clientes solicitado para la prueba técnica de Desarrollador Laravel. La solución ha sido diseñada bajo los principios de **Arquitectura Limpia**, **Domain-Driven Design (DDD)** básico y segregación de responsabilidades mediante **CQRS**.
+
+## 🚀 Arquitectura y Decisiones de Diseño
+- **Desacoplamiento del Framework:** El dominio (`src/Notes/Domain`) está compuesto por código PHP puro, abstrayendo por completo el ORM (Eloquent) y el framework para garantizar la mantenibilidad y escalabilidad del negocio.
+- **CQRS Básico:** Separación explícita del flujo de escritura (`CreateNoteCommand` y `CreateNoteCommandHandler`) para el manejo del endpoint `POST`.
+- **Encapsulación Cohesiva:** El módulo se registra de forma autónoma mediante su propio `NoteServiceProvider`, facilitando su modularidad.
+
+---
+
 ## ⚙️ Instrucciones de Instalación y Ejecución Local
 
 ### Requisitos Previos
@@ -27,6 +38,10 @@
 5. **Ejecutar la suite de tests:**
    ```bash
    vendor/bin/phpunit
+
+   o
+
+   php artisan test
    ```
    *Todos los tests deben pasar exitosamente en verde.*
 
